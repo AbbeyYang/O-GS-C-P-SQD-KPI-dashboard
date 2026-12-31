@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a078f">
+  <title>Supplier Quality KPI Analytics</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="page-header">
+      <div>
+        <p class="eyebrow">SUPPLIER QUALITY · PERFORMANCE OVERVIEW</p>
+        <h1>GS C P SQD KPI Analytics</h1>
+      </div>
+      <span class="demo-badge"><span aria-hidden="true"></span> Illustrative sample data</span>
+    </header>
+
+    <section class="filter-panel" aria-label="Dashboard filters">
+      <div class="filter-line visual-line">
+        <span class="filter-heading">Visual filters</span>
+        <label class="switch-control"><input type="checkbox" data-visual="target" checked><span class="switch"></span>Target</label>
+        <label class="switch-control"><input type="checkbox" data-visual="rag" checked><span class="switch"></span>RAG</label>
+        <label class="switch-control"><input type="checkbox" data-visual="delta" checked><span class="switch"></span>Δ %</label>
+        <label class="switch-control"><input type="checkbox" data-visual="forecast"><span class="switch"></span>Forecast overlay</label>
+      </div>
+      <div class="filter-line data-line">
+        <span class="filter-heading">Data filters</span>
+        <div class="date-mode" role="group" aria-label="Date mode">
+          <span class="field-label">Date</span>
+          <label><input type="radio" name="date-mode" value="Fiscal" checked> Fiscal</label>
+          <label><input type="radio" name="date-mode" value="Calendar"> Calendar</label>
+        </div>
+        <label class="select-wrap"><span class="sr-only">Year</span><select id="year"><option>2027</option><option>2026</option><option>2025</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Quarter</span><select id="quarter"><option value="All">Quarter</option><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Month</span><select id="month"><option value="All">Month</option><option>P01</option><option>P02</option><option>P03</option><option>P04</option><option>P05</option><option>P06</option><option>P07</option><option>P08</option><option>P09</option><option>P10</option><option>P11</option><option>P12</option></select></label>
+        <span class="field-label">Product line</span>
+        <label class="select-wrap"><span class="sr-only">Product line</span><select id="product-line"><option value="All">Product line</option><option>LGT</option><option>LSS</option><option>LGN</option><option>SP</option><option>PP</option><option>SQD</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Plant</span><select id="plant"><option value="All">Plant</option><option>Berlin</option><option>Charlotte</option><option>Shanghai</option></select></label>
+        <span class="field-label">Location</span>
+        <label class="select-wrap"><span class="sr-only">Region</span><select id="region"><option value="All">Region</option><option>EMEA</option><option>North America</option><option>APAC</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Country</span><select id="country"><option value="All">Country</option><option>Germany</option><option>United States</option><option>China</option></select></label>
+        <label class="select-wrap"><span class="sr-only">City</span><select id="city"><option value="All">City</option><option>Berlin</option><option>Charlotte</option><option>Shanghai</option></select></label>
+        <div class="supplier-search-wrap">
+          <label class="supplier-search"><span class="sr-only">Search supplier name or IFA number</span><input id="supplier-search" type="search" placeholder="Search supplier or IFA" autocomplete="off" aria-controls="supplier-suggestions" aria-expanded="false"><span aria-hidden="true">⌕</span></label>
+          <div class="supplier-suggestions" id="supplier-suggestions" role="listbox" aria-label="Supplier recommendations" hidden></div>
+        </div>
+        <button class="clear-button" id="clear-filters" type="button"><span aria-hidden="true">↻</span> Clear filters</button>
+      </div>
+      <p class="selected-filters" id="filter-summary" aria-live="polite"></p>
+    </section>
+
+    <div class="dashboard-grid">
+      <section class="chart-stack" aria-label="Supplier quality KPI charts">
+        <article class="chart-row">
+          <div class="section-ribbon ribbon-purple">No Quality Surprises</div>
+          <div class="chart-card" id="quality-chart"></div>
+        </article>
+        <article class="chart-row">
+          <div class="section-ribbon ribbon-indigo">Boots on the Ground</div>
+          <div class="chart-card" id="ground-chart"></div>
+        </article>
+        <article class="chart-row">
+          <div class="section-ribbon ribbon-lilac">Prevention &amp; Effectiveness</div>
+          <div class="chart-card" id="prevention-chart"></div>
+        </article>
+        <article class="chart-row bottom-row">
+          <div class="section-ribbon ribbon-green">Process Excellence &amp; Discipline</div>
+          <div class="bottom-charts">
+            <div class="chart-card mini-chart" id="discipline-chart"></div>
+            <div class="chart-card mini-chart" id="leadtime-chart"></div>
+            <div class="chart-card mini-chart" id="ncc-chart"></div>
+          </div>
+        </article>
+      </section>
+      <section class="insight-stack" id="insight-stack" aria-label="Selected KPI details">
+        <aside class="insight-card" id="quality-insight"></aside>
+        <aside class="insight-card" id="ground-insight"></aside>
+        <aside class="insight-card" id="prevention-insight"></aside>
+        <aside class="insight-card" id="excellence-insight"></aside>
+      </section>
+      <section class="prescriptive-panel" id="prescriptive-panel" aria-label="Prescriptive AI recommendations" hidden>
+        <article class="recommendations-card">
+          <header class="panel-heading"><h2>Recommended actions</h2><span class="simulated-badge" id="action-period">P08 · SIMULATED</span></header>
+          <ol class="action-list" id="recommended-actions"></ol>
+        </article>
+        <article class="assistant-card">
+          <header class="panel-heading"><h2>Ask Prescriptive AI</h2></header>
+          <div class="assistant-conversation" aria-live="polite">
+            <p class="user-bubble" id="prompt-preview">What should I prioritize this month?</p>
+            <p class="ai-bubble"><span class="ai-avatar" aria-hidden="true">AI</span><span id="ai-response">Start by checking the highest-risk supplier action. Review the latest cost drivers and verify corrective-action effectiveness.</span></p>
+            <p class="assistant-scope" id="assistant-scope"></p>
+          </div>
+          <form class="assistant-form" id="ai-form">
+            <label class="sr-only" for="ai-question">Ask about a KPI, supplier, or action</label>
+            <input id="ai-question" type="text" placeholder="Ask about a KPI, supplier, or action..." autocomplete="off">
+            <button type="submit" aria-label="Send question">➤</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="mode-tabs" role="tablist" aria-label="Dashboard analysis mode">
+        <button type="button" role="tab" id="tab-trend" aria-selected="true" data-mode="Trend">Trend</button>
+        <button type="button" role="tab" id="tab-forecast" aria-selected="false" data-mode="Forecast">Forecast</button>
+        <button type="button" role="tab" id="tab-ai" aria-selected="false" data-mode="Prescriptive AI">Prescriptive AI</button>
+      </section>
+    </div>
+    <section class="legend-bar" aria-label="Chart legend">
+      <span tabindex="0" data-tooltip="FY27 reference targets used to assess supplier quality performance."><i class="legend-dash"></i>FY27 target</span>
+      <span tabindex="0" data-tooltip="The selected KPI is at or better than its target."><i class="legend-circle green"></i>Meets target</span>
+      <span tabindex="0" data-tooltip="The KPI is near its target and may require follow-up."><i class="legend-circle amber"></i>At risk</span>
+      <span tabindex="0" data-tooltip="The selected KPI is below target and needs attention."><i class="legend-circle red"></i>Misses target</span>
+    </section>
+    <footer>Demo dashboard · Values are illustrative and are not connected to a live reporting system.</footer>
+  </main>
+</body>
+</html>
