@@ -91,18 +91,18 @@ h1 { color: #4a078f; font-size: clamp(32.4px, 3vw, 45.6px); line-height: 1.1; ma
 .chart-card, .insight-card { min-width: 0; padding: var(--card-inset); border: 1px solid #d5d7de; border-radius: 10px; background: #fff; box-shadow: 0 1px 4px #28204308; }
 .chart-card { overflow: hidden; }
 .chart-svg { width: 100%; height: 100%; min-height: 0; display: block; overflow: visible; }
-.chart-svg text { font-family: "Segoe UI", Arial, sans-serif; fill: #24212b; font-size: 13.2px; }
+.chart-svg text { font-family: "Segoe UI", Arial, sans-serif; fill: #24212b; font-size: 15.6px; }
 .chart-svg .axis { stroke: #b7bac3; stroke-width: 1; }
 .chart-svg .grid { stroke: #ececf0; stroke-width: 1; }
 .chart-svg .target-line { stroke: #12d652; stroke-width: 1.5; stroke-dasharray: 5 3; }
-.chart-svg .target-label { fill: #166c34; font-size: 12px; }
-.chart-svg .x-label { font-size: 13.2px; }
-.chart-svg .legend-text { font-size: 13.2px; }
-.chart-svg .value-label { font-size: 13.2px; font-weight: 650; }
-.chart-svg .bar-label { fill: white; font-size: 12px; }
+.chart-svg .target-label { fill: #166c34; font-size: 14.4px; }
+.chart-svg .x-label { font-size: 16.8px; }
+.chart-svg .legend-text { font-size: 16.8px; }
+.chart-svg .value-label { font-size: 14.4px; font-weight: 650; }
+.chart-svg .bar-label { fill: white; font-size: 13.2px; }
 .chart-svg .series-line { fill: none; stroke-width: 2; }
 .chart-svg .forecast-line { fill: none; stroke: #8b00e8; stroke-width: 2; stroke-dasharray: 5 4; }
-.chart-svg .forecast-caption { fill: #62526d; font-size: 12px; font-style: italic; }
+.chart-svg .forecast-caption { fill: #62526d; font-size: 14.4px; font-style: italic; }
 .chart-svg .forecast-value { fill: #633d7f; }
 .chart-svg .marker { fill: #fff; stroke-width: 1.5; }
 .chart-svg .rag-dot { fill: #fff; stroke-width: 2; }
@@ -118,7 +118,7 @@ h1 { color: #4a078f; font-size: clamp(32.4px, 3vw, 45.6px); line-height: 1.1; ma
 .insight-stack { grid-column: 2; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)) minmax(0, 1.08fr); gap: 6px; }
 .insight-card { display: flex; flex-direction: column; justify-content: flex-start; gap: 6px; }
 .metric-selectors { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; overflow: visible; }
-.metric-selectors button { position: relative; border: 0; border-radius: 6px; padding: 4px 6px; white-space: nowrap; background: #f1f1f3; color: #33313a; font-size: 12px; cursor: help; }
+.metric-selectors button { position: relative; border: 0; border-radius: 6px; padding: 4px 6px; white-space: nowrap; background: #f1f1f3; color: #33313a; font-size: 13.2px; cursor: help; }
 .metric-selectors button[aria-pressed="true"] { color: #4f008e; outline: 1px solid #a200ff; background: #f8f0ff; font-weight: 700; }
 .period-tag { margin-left: auto; color: #7900d6; font-weight: 750; font-size: 15.6px; white-space: nowrap; }
 .metric-line { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px; font-size: 24px; font-weight: 700; }
@@ -136,9 +136,10 @@ h1 { color: #4a078f; font-size: clamp(32.4px, 3vw, 45.6px); line-height: 1.1; ma
 .mini-chart { padding: var(--card-inset); min-width: 0; min-height: 0; }
 .mini-chart .chart-svg { min-height: 0; }
 #leadtime-chart .chart-svg text { font-size: 13.2px; }
-#leadtime-chart .chart-svg .target-label { font-size: 12px; }
-/* Mini-chart SVGs scale up to fit their cards, so scale text down for consistent rendered size. */
-.mini-chart .chart-svg text { font-size: 9.6px; }
+#leadtime-chart .chart-svg .target-label { font-size: 12.6px; }
+/* Mini-chart labels need a separate size to stay legible in compact cards. */
+.mini-chart .chart-svg text { font-size: 12px; }
+#ncc-chart .chart-svg .x-label { font-size: 10.8px; }
 .forecast-comparison { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.35fr); align-items: center; gap: 9px; }
 .forecast-comparison > div { display: grid; gap: 3px; }
 .forecast-comparison span { color: #373440; font-size: 15.6px; }
@@ -149,7 +150,7 @@ h1 { color: #4a078f; font-size: clamp(32.4px, 3vw, 45.6px); line-height: 1.1; ma
 .forecast-check { flex: 0 0 auto; font-size: 32.4px; padding: 0 5px; }
 .forecast-check.meets { color: #06bd43; }
 .forecast-check.risk, .forecast-check.misses { color: #ff9700; }
-.simulated-badge { background: #f3e5ff; border-radius: 12px; color: #8100d2; font-size: 12px; font-weight: 800; padding: 4px 7px; white-space: nowrap; }
+.simulated-badge { background: #f3e5ff; border-radius: 12px; color: #8100d2; font-size: 13.2px; font-weight: 800; padding: 4px 7px; white-space: nowrap; }
 .metric-selectors .simulated-badge { margin-left: auto; }
 .prescriptive-panel { grid-column: 2; display: grid; grid-template-rows: 1.1fr 1fr; gap: 8px; }
 .prescriptive-panel[hidden], .insight-stack[hidden] { display: none; }
@@ -178,7 +179,7 @@ h1 { color: #4a078f; font-size: clamp(32.4px, 3vw, 45.6px); line-height: 1.1; ma
 .assistant-form button { width: 34px; height: 32px; border: 0; border-radius: 8px; color: white; background: #7900df; font-size: 20.4px; cursor: pointer; }
 .assistant-form button:hover { background: #5700ad; }
 [hidden] { display: none !important; }
-footer { color: #817d89; font-size: 13.2px; padding: 4px; text-align: right; }
+footer { color: #817d89; font-size: 14.4px; padding: 4px; text-align: right; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 @media (min-width: 1200px) {

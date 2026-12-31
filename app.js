@@ -357,14 +357,14 @@ function makeWeeklyData(dailyData, dayCount) {
   };
 }
 
-function chartLegend(items, width = 620) {
+function chartLegend(items, width = 620, fontSize = 16.8) {
   const gap = 8;
-  const itemWidths = items.map(item => Math.max(70, item.label.length * 6.24 + 18));
+  const itemWidths = items.map(item => Math.max(70, item.label.length * fontSize * 0.5 + 18));
   const total = itemWidths.reduce((sum, itemWidth) => sum + itemWidth, 0) + gap * (items.length - 1);
   const scale = Math.min(1, (width - 8) / total);
   let x = 4;
   return items.map((item, index) => {
-    const markup = `<g class="chart-legend-item" data-series="${esc(item.key)}" role="button" tabindex="0" aria-pressed="false" aria-label="Highlight ${esc(item.label)}: ${esc(item.definition)}"><title>${esc(item.definition)}</title><circle cx="${x}" cy="10" r="4" fill="${item.color}"/><text class="legend-text" x="${x + 8}" y="13">${esc(item.label)}</text></g>`;
+    const markup = `<g class="chart-legend-item" data-series="${esc(item.key)}" role="button" tabindex="0" aria-pressed="false" aria-label="Highlight ${esc(item.label)}: ${esc(item.definition)}"><title>${esc(item.definition)}</title><circle cx="${x}" cy="10" r="5" fill="${item.color}"/><text class="legend-text" x="${x + 10}" y="15">${esc(item.label)}</text></g>`;
     x += itemWidths[index] * scale + gap * scale;
     return markup;
   }).join("");
@@ -403,7 +403,7 @@ function seriesRagColor(value, target, higherIsBetter, defaultColor, isLatestAct
 
 function makeQualityChart(labels) {
   const { width, height } = chartSize("quality-chart");
-  const left = 36, top = height * 0.25, plotH = height * 0.55, targetMargin = 96, plotW = width - left - targetMargin;
+  const left = 36, top = height * 0.25, plotH = height * 0.55, targetMargin = 112, plotW = width - left - targetMargin;
   const step = plotW / labels.length, barW = Math.min(24, step * .55);
   const dailyPeak = timeView === "week" ? Math.max(...labels.map(index => chartData.quality.discovery[index] + chartData.quality.post[index])) : 180;
   const tickStep = timeView === "week" ? Math.max(5, Math.ceil(dailyPeak / 4 / 5) * 5) : 50;
@@ -430,7 +430,7 @@ function makeQualityChart(labels) {
   if (visual.target) {
     const y = top + 17;
     const targetX = left + plotW + 6;
-    targetOverlay = `<line class="target-line" x1="${left}" y1="${y}" x2="${left + plotW}" y2="${y}"/><rect x="${targetX}" y="${y - 11}" width="82" height="16" rx="5" fill="#dcffe4"/><text class="target-label" x="${targetX + 4}" y="${y}">99.70% target</text>`;
+    targetOverlay = `<line class="target-line" x1="${left}" y1="${y}" x2="${left + plotW}" y2="${y}"/><rect x="${targetX}" y="${y - 11}" width="100" height="16" rx="5" fill="#dcffe4"/><text class="target-label" x="${targetX + 4}" y="${y}">99.70% target</text>`;
   }
   let actualRatePath = "", forecastRatePath = "", actualEscapePath = "", forecastEscapePath = "";
   labels.forEach((sourceIndex, index) => {
@@ -477,7 +477,7 @@ function makeQualityChart(labels) {
 
 function makeGroundChart(labels) {
   const { width, height } = chartSize("ground-chart");
-  const left = 38, top = height * 0.25, plotH = height * 0.55, targetMargin = 96, plotW = width - left - targetMargin;
+  const left = 38, top = height * 0.25, plotH = height * 0.55, targetMargin = 112, plotW = width - left - targetMargin;
   const step = plotW / labels.length, barW = Math.min(25, step * .55);
   const showForecast = visual.forecast;
   let svg = baseSvg(width, height, "On-site supplier quality coverage and visit trend");
@@ -499,7 +499,7 @@ function makeGroundChart(labels) {
   if (visual.target) {
     const y = top + plotH - 7 / 10 * plotH;
     const targetX = left + plotW + 6;
-    targetOverlay = `<line class="target-line" x1="${left}" y1="${y}" x2="${left + plotW}" y2="${y}"/><rect x="${targetX}" y="${y - 12}" width="82" height="16" rx="5" fill="#dcffe4"/><text class="target-label" x="${targetX + 4}" y="${y}">7 days target</text>`;
+    targetOverlay = `<line class="target-line" x1="${left}" y1="${y}" x2="${left + plotW}" y2="${y}"/><rect x="${targetX}" y="${y - 12}" width="100" height="16" rx="5" fill="#dcffe4"/><text class="target-label" x="${targetX + 4}" y="${y}">7 days target</text>`;
   }
   let coveragePath = "", riskPath = "", coverageForecastPath = "", riskForecastPath = "";
   labels.forEach((i, index) => {
@@ -544,7 +544,7 @@ function makeGroundChart(labels) {
 
 function makePreventionChart(labels) {
   const { width, height } = chartSize("prevention-chart");
-  const left = 39, top = height * 0.25, plotH = height * 0.55, targetMargin = 96, plotW = width - left - targetMargin;
+  const left = 39, top = height * 0.25, plotH = height * 0.55, targetMargin = 112, plotW = width - left - targetMargin;
   const step = plotW / labels.length;
   const showForecast = visual.forecast;
   let svg = baseSvg(width, height, "QIS ownership and corrective action lead time");
@@ -567,8 +567,8 @@ function makePreventionChart(labels) {
     const y85 = top + plotH - 85 / 100 * plotH;
     const y14 = top + plotH - 14 / 22 * plotH;
     const targetX = left + plotW + 6;
-    targetOverlay = `<line class="target-line" x1="${left}" y1="${y85}" x2="${left + plotW}" y2="${y85}" stroke="#00bdc9"/><rect x="${targetX}" y="${y85 - 11}" width="82" height="15" rx="5" fill="#d9fbff"/><text class="target-label" x="${targetX + 4}" y="${y85}">85 days target</text>`;
-    targetOverlay += `<line class="target-line" x1="${left}" y1="${y14}" x2="${left + plotW}" y2="${y14}" stroke="#bd59ec" stroke-dasharray="4 3"/><rect x="${targetX}" y="${y14 - 11}" width="82" height="15" rx="5" fill="#f3e5ff"/><text class="target-label" fill="#7020a2" x="${targetX + 4}" y="${y14}">14 days target</text>`;
+    targetOverlay = `<line class="target-line" x1="${left}" y1="${y85}" x2="${left + plotW}" y2="${y85}" stroke="#00bdc9"/><rect x="${targetX}" y="${y85 - 11}" width="100" height="15" rx="5" fill="#d9fbff"/><text class="target-label" x="${targetX + 4}" y="${y85}">85 days target</text>`;
+    targetOverlay += `<line class="target-line" x1="${left}" y1="${y14}" x2="${left + plotW}" y2="${y14}" stroke="#bd59ec" stroke-dasharray="4 3"/><rect x="${targetX}" y="${y14 - 11}" width="100" height="15" rx="5" fill="#f3e5ff"/><text class="target-label" fill="#7020a2" x="${targetX + 4}" y="${y14}">14 days target</text>`;
   }
   let ownerPath = "", correctivePath = "", ownerForecastPath = "", correctiveForecastPath = "";
   labels.forEach((i, index) => {
@@ -615,7 +615,7 @@ function makeDisciplineChart() {
     { key: "not-asd", label: "Not in ASD", color: "#ff5d52", definition: "Share of suppliers that are not in the approved supplier database." },
     { key: "r2o-not-ok", label: "R2O: Not OK", color: "#ffbd00", definition: "Share of suppliers not ready to order under the defined quality qualification requirements." },
     { key: "r2o-ok", label: "R2O: OK", color: "#80e89a", definition: "Share of suppliers ready to order with required quality approval and qualification." }
-  ], 270);
+  ], 270, 12);
   [0, 50, 100].forEach(t => { const y = 116 - t * .72; svg += `<line class="grid" x1="30" y1="${y}" x2="254" y2="${y}"/><text x="2" y="${y + 3}">${t}%</text>`; });
   const notAsd = Math.round(visibleData.notAsd);
   const r2oNotOk = Math.round(visibleData.r2oNotOk);
@@ -623,7 +623,7 @@ function makeDisciplineChart() {
   const ifaNotAsd = Math.min(45, notAsd + 11);
   const ifaNotOk = Math.min(35, r2oNotOk + 7);
   const ifaOk = 100 - ifaNotAsd - ifaNotOk;
-  svg += `<text x="45" y="46" class="value-label">POV Total</text><text x="45" y="58" class="value-label">${visibleData.pov.toFixed(2)}bn</text><text x="180" y="58" class="value-label">Suppliers</text><text x="190" y="70" class="value-label">${(visibleData.suppliers / 1000).toFixed(2)}K</text>`;
+  svg += `<text x="45" y="36" class="legend-text">POV Total</text><text x="45" y="52" class="value-label">${visibleData.pov.toFixed(2)}bn</text><text text-anchor="end" x="264" y="36" class="legend-text">Suppliers</text><text text-anchor="end" x="264" y="52" class="value-label">${(visibleData.suppliers / 1000).toFixed(2)}K</text>`;
   const bars = [{ x: 82, segments: [[notAsd, "#ff6d61", `${notAsd}%`], [r2oNotOk, "#ffbd00", `${r2oNotOk}%`], [r2oOk, "#8ceca1", `${r2oOk}%`]], label: "POV" }, { x: 156, segments: [[ifaNotAsd, "#ff6d61", `${ifaNotAsd}%`], [ifaNotOk, "#ffbd00", `${ifaNotOk}%`], [ifaOk, "#8ceca1", `${ifaOk}%`]], label: "Supplier IFA" }];
   bars.forEach(bar => {
     let y = 116;
@@ -640,14 +640,14 @@ function makeDisciplineChart() {
 function makeLeadtimeChart(labels) {
   const { width, height } = chartSize("leadtime-chart", 300, 142);
   const compactPeriodLabels = timeView !== "week" && labels.length > 8 && width < 440;
-  const left = 28, top = height * 0.22, plotH = height * 0.56 - (compactPeriodLabels ? 16 : 0), targetMargin = 100, rightAxisMargin = 34;
+  const left = 28, top = height * 0.22, plotH = height * 0.56 - (compactPeriodLabels ? 16 : 0), targetMargin = 108, rightAxisMargin = 34;
   const plotW = width - left - targetMargin - rightAxisMargin;
   const step = plotW / labels.length, barWidth = Math.min(12, step * 0.55);
   let svg = baseSvg(width, height, "PPQ CR OTD rate and lead time by period");
   svg += chartLegend([
     { key: "lead-time", label: "PPQ CR lead time", color: "#80e89a", definition: "Average time from PPQ start to conditional release for PPQs reaching CR during the reporting period." },
     { key: "otd", label: "PPQ CR OTD rate", color: "#00bec9", definition: "Percentage of PPQs achieving conditional release on or before the target date." }
-  ], width);
+  ], width, 13.2);
   [0, 150, 300, 450].forEach(tick => {
     const y = top + plotH - tick / 450 * plotH;
     svg += `<line class="grid" x1="${left}" y1="${y}" x2="${left + plotW}" y2="${y}"/><text x="1" y="${y + 3}">${tick}</text>`;
@@ -692,8 +692,8 @@ function makeLeadtimeChart(labels) {
     const leadTargetY = top + plotH - 300 / 450 * plotH;
     const otdTargetY = top + plotH - 95 / 100 * plotH;
     const targetX = left + plotW + 6;
-    svg += `<line class="target-line" x1="${left}" y1="${leadTargetY}" x2="${left + plotW}" y2="${leadTargetY}" stroke="#12d652"/><rect x="${targetX}" y="${leadTargetY - 11}" width="92" height="15" rx="5" fill="#dcffe4"/><text class="target-label" x="${targetX + 4}" y="${leadTargetY}">300 days target</text>`;
-    svg += `<line class="target-line" x1="${left}" y1="${otdTargetY}" x2="${left + plotW}" y2="${otdTargetY}" stroke="#00bdc9"/><rect x="${targetX}" y="${otdTargetY - 11}" width="92" height="15" rx="5" fill="#d9fbff"/><text class="target-label" x="${targetX + 4}" y="${otdTargetY}">95% OTD target</text>`;
+    svg += `<line class="target-line" x1="${left}" y1="${leadTargetY}" x2="${left + plotW}" y2="${leadTargetY}" stroke="#12d652"/><rect x="${targetX}" y="${leadTargetY - 11}" width="100" height="15" rx="5" fill="#dcffe4"/><text class="target-label" x="${targetX + 4}" y="${leadTargetY}">300 days target</text>`;
+    svg += `<line class="target-line" x1="${left}" y1="${otdTargetY}" x2="${left + plotW}" y2="${otdTargetY}" stroke="#00bdc9"/><rect x="${targetX}" y="${otdTargetY - 11}" width="100" height="15" rx="5" fill="#d9fbff"/><text class="target-label" x="${targetX + 4}" y="${otdTargetY}">95% OTD target</text>`;
   }
   return svg + "</svg>";
 }
@@ -703,7 +703,7 @@ function makeNccChart() {
   svg += `<text x="7" y="14" class="legend-text">Cumulative Net NCC_Euro<title>Supplier-caused and procurement-caused nonconformance cost, normalized by third-party purchase volume.</title></text><line class="grid" x1="28" y1="108" x2="173" y2="108"/><line class="grid" x1="28" y1="70" x2="173" y2="70"/><line class="grid" x1="28" y1="32" x2="173" y2="32"/><text x="1" y="111">€0.0M</text><text x="1" y="73">€0.2M</text><text x="1" y="35">€0.4M</text>`;
   const barHeight7c = visibleData.ncc7c / 0.42 * 76;
   const barHeight7a = visibleData.ncc7a / 0.42 * 76;
-  svg += `<rect x="51" y="${108 - barHeight7c}" width="39" height="${barHeight7c}" fill="#35b8e4"/><rect x="112" y="${108 - barHeight7a}" width="39" height="${barHeight7a}" fill="#35b8e4"/><text text-anchor="middle" class="value-label" x="70" y="${103 - barHeight7c}">€${visibleData.ncc7c.toFixed(2)}M</text><text text-anchor="middle" class="value-label" x="131" y="${103 - barHeight7a}">€${visibleData.ncc7a.toFixed(2)}M</text><text text-anchor="middle" class="x-label" x="70" y="120">7c Supplier</text><text text-anchor="middle" class="x-label" x="131" y="120">7a Purchasing</text><text text-anchor="middle" class="x-label" x="70" y="130">Caused NCC</text>`;
+  svg += `<rect x="51" y="${108 - barHeight7c}" width="39" height="${barHeight7c}" fill="#35b8e4"/><rect x="112" y="${108 - barHeight7a}" width="39" height="${barHeight7a}" fill="#35b8e4"/><text text-anchor="middle" class="value-label" x="70" y="${103 - barHeight7c}">€${visibleData.ncc7c.toFixed(2)}M</text><text text-anchor="middle" class="value-label" x="131" y="${103 - barHeight7a}">€${visibleData.ncc7a.toFixed(2)}M</text><text text-anchor="middle" class="x-label" x="70" y="130">7c Supplier</text><text text-anchor="middle" class="x-label" x="131" y="130">7a Purch.</text>`;
   return svg + "</svg>";
 }
 
